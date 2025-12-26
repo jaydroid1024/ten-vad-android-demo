@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    手表屏幕适配布局 (360×400)
+
+    布局结构：
+    1. 圆形指示器（包含 VAD 概率值 + Start/Stop 按钮）
+    2. 状态文字
+    3. 录音时长
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1a1a2e"
+    tools:context=".MainActivity">
+
+    <!-- 隐藏的 TextView，保持代码兼容性 -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvVersion"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 圆形指示器：居中显示 -->
+    <View
+        android:id="@+id/viewIndicator"
+        android:layout_width="100dp"
+        android:layout_height="100dp"
+        android:background="@drawable/circle_indicator"
+        app:layout_constraintBottom_toTopOf="@id/tvStatus"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <!-- VAD 概率值：显示在圆形指示器上方 -->
+    <TextView
+        android:id="@+id/tvVadValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0.00"
+        android:textColor="#ffffff"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toTopOf="@id/btnStart"
+        app:layout_constraintEnd_toEndOf="@id/viewIndicator"
+        app:layout_constraintStart_toStartOf="@id/viewIndicator"
+        app:layout_constraintTop_toTopOf="@id/viewIndicator"
+        app:layout_constraintVertical_chainStyle="packed" />
+
+    <!-- Start/Stop 按钮：在圆形指示器内部，VAD值下方 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnStart"
+        android:layout_width="70dp"
+        android:layout_height="36dp"
+        android:layout_marginTop="2dp"
+        android:text="Start"
+        android:textSize="8sp"
+        app:layout_constraintBottom_toBottomOf="@id/viewIndicator"
+        app:layout_constraintEnd_toEndOf="@id/viewIndicator"
+        app:layout_constraintStart_toStartOf="@id/viewIndicator"
+        app:layout_constraintTop_toBottomOf="@id/tvVadValue" />
+
+    <!-- 状态文字：显示当前状态 -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Press Start"
+        android:textColor="#cccccc"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toTopOf="@id/tvDuration"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/viewIndicator" />
+
+    <!-- 录音时长：显示录制的时长 -->
+    <TextView
+        android:id="@+id/tvDuration"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text=""
+        android:visibility="gone"
+        android:textColor="#888888"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvStatus" />
+
+    <!-- 变声模式和音效选择容器 -->
+    <LinearLayout
+        android:id="@+id/llVoiceSettings"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+
+        android:layout_marginBottom="20dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvDuration">
+
+        <!-- 变声模式选择 -->
+        <Spinner
+            android:id="@+id/spinnerVoiceMode"
+            android:layout_width="90dp"
+            android:layout_height="32dp"
+            android:background="@drawable/spinner_background"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="1dp" />
+
+        <!-- 音效选择 -->
+        <Spinner
+            android:id="@+id/spinnerVoiceEffect"
+            android:layout_width="100dp"
+            android:layout_height="32dp"
+            android:background="@drawable/spinner_background"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
